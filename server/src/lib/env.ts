@@ -6,9 +6,14 @@ function required(name: string, fallback?: string): string {
   return value;
 }
 
+const clientOrigins = (process.env.CLIENT_ORIGIN ?? "http://localhost:3000")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 export const env = {
   port: Number(process.env.PORT ?? 4000),
-  clientOrigin: process.env.CLIENT_ORIGIN ?? "http://localhost:3000",
+  clientOrigins,
   databaseUrl: required("DATABASE_URL"),
   jwtAccessSecret: required("JWT_ACCESS_SECRET", "dev-access-secret"),
   jwtRefreshSecret: required("JWT_REFRESH_SECRET", "dev-refresh-secret"),

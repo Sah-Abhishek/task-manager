@@ -18,7 +18,14 @@ export function createApp() {
   app.use(cookieParser());
   app.use(
     cors({
-      origin: env.clientOrigin,
+      origin: (origin, cb) => {
+        if (!origin) return cb(null, true);
+        if (env.clientOrigins.includes(origin)) return cb(null, true);
+        if (/^https:\/\/[a-z0-9-]+-[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+          return cb(null, true);
+        }
+        return cb(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: true,
     }),
   );
