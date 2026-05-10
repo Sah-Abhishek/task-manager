@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ttm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ttm
+      POSTGRES_PASSWORD: ttm
+      POSTGRES_DB: ttm
+    ports:
+      - "5432:5432"
+    volumes:
+      - ttm_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ttm -d ttm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ttm_pg_data:
