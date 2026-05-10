@@ -9,7 +9,7 @@
     "db:down": "docker compose down",
     "db:migrate": "npm --workspace server run prisma:migrate",
     "db:seed": "npm --workspace server run prisma:seed",
-    "build": "npm --workspace server run build && npm --workspace client run build",
+    "build": "npm --workspace client run build",
     "test": "npm --workspace server test"
   },
   "devDependencies": {
